@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>정중앙 가구의 33만원</title>
+<meta name="description" content="2026년 가계금융복지조사로 본 중간층 소득. 물가를 수면 높이로 표현한 12장 웹 슬라이드.">
+<meta property="og:title" content="물가만큼도 못 번 중간층">
+<meta property="og:description" content="상위 20% 소득, 얼마나 늘었나. 12장으로 보는 가계소득.">
+<meta property="og:image" content="https://wideopenpen.github.io/earnings/thumbnail.png">
+<meta property="og:url" content="https://wideopenpen.github.io/earnings/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c1130;--ink:#fff4ea;--dim:#d9c3cf;--mid:#ffd9a8;--top:#6fdccb;--cost:#ff8f6b;--line:#ffffff2e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Noto Sans KR","Noto Sans CJK KR",sans-serif;overflow:hidden;word-break:keep-all;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+h1,h2{font-family:Hahmlet,"Noto Serif KR","Noto Serif CJK KR",serif;font-weight:700;line-height:1.2;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,min(6.4vw,9vh),68px)}h2{font-size:clamp(26px,min(4vw,6.2vh),46px)}
+p{margin:.7em 0 0;font-size:clamp(16px,min(1.7vw,2.6vh),20px);max-width:34em}
+b{color:var(--mid);font-weight:600}
+button,a.b{font-family:inherit;font-size:15px;font-weight:600;line-height:1;color:var(--ink);background:#1c1130b3;border:1px solid #ffffff59;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+button:hover,a.b:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default;background:none;color:var(--ink)}
+:focus-visible{outline:3px solid var(--top);outline-offset:2px}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);font-weight:600}
+footer{position:fixed;z-index:3;inset:auto 0 0;padding:0 max(5vw,16px) 12px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+nav{display:flex;gap:4px}nav button{flex:1;padding:0;min-height:44px;background:none;border:0;border-radius:0}
+nav i{display:block;width:100%;height:4px;background:#ffffff4d;border-radius:4px}nav [aria-current=true] i{background:var(--mid)}
+section{position:fixed;z-index:2;inset:68px 0 auto;padding:0 max(5vw,16px);visibility:hidden;opacity:0;overflow-y:auto}
+section.on{visibility:visible;opacity:1;transition:opacity .45s}
+.data{bottom:calc(20vh + 62px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 5vw;align-content:safe center;align-items:center}
+small{display:block;font-size:13px;line-height:1.5;color:var(--dim);margin-top:12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.r{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.2em;gap:12px;align-items:center;margin:9px 0;font-weight:600}
+.r em{font-style:normal;text-align:right;font-size:19px;white-space:nowrap}
+.t{height:26px;position:relative}
+.t i{position:absolute;top:0;bottom:0;background:var(--mid);transition:width .8s,left .8s;border-radius:2px}
+.t.cut::after{content:"";position:absolute;left:var(--cut);top:-8px;bottom:-8px;border-left:2px dashed var(--cost)}
+.cost{color:var(--cost)}.top{color:var(--top)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.big div{border-top:2px solid var(--line);padding-top:10px}.big strong{display:block;font:700 clamp(30px,min(4.4vw,7vh),56px)/1.15 Hahmlet,"Noto Serif KR","Noto Serif CJK KR",serif;white-space:nowrap}
+.stack{display:flex;height:64px;font-weight:600}.stack span{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+svg{display:block;width:100%;height:clamp(170px,32vh,300px)}
+svg text{font:600 14px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif;fill:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:760px){.data{grid-template-columns:minmax(0,1fr);gap:18px;bottom:calc(13vh + 62px)}.r{grid-template-columns:5.6em minmax(0,1fr) 4.4em;gap:8px;margin:6px 0}.r em{font-size:17px}.t{height:20px}p{font-size:16px;line-height:1.55}svg{height:190px}footer{gap:8px}footer>button{padding:0 14px}}
+@media(max-height:640px){.data{bottom:calc(9vh + 62px);gap:8px 5vw}.r{margin:3px 0}.t{height:16px}.tabs{margin-bottom:6px}svg{height:135px}small{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" role="img" aria-label="집들이 줄지어 선 노을 풍경. 물가 상승률이 수면 높이로 표시된다."></canvas>
+<header><span id="count" aria-live="polite">1 / 12</span><a class="b" id="article" href="https://www.newspim.com/news/view/20261204001091">기사 보기</a></header>
+<main>
+<section><h1>물가만큼도 못 번 중간층</h1><p>상위 20% 소득, 얼마나 늘었나</p><small>김범주 기자, 뉴스핌, 2026.12.06</small></section>
+
+<section><h2>전국의 가구를 한 줄로 세워보자</h2><p>정확히 한가운데 자리의 지난해 소득은 <b>5833만원</b>이다. 1년 전 같은 자리보다 <b>33만원</b> 많다. 한 달로 나누면 2만7500원이다.</p><small>자료: 국가데이터처 등 「2026년 가계금융복지조사 결과」 26쪽. 월 환산은 기자 계산</small></section>
+
+<section><h2>늘었는데, 줄어든 셈이다</h2><p>한가운데 자리의 소득은 0.6% 늘었다. 같은 해 소비자물가는 <span class="cost">2.1%</span> 올랐다. 물가를 고려하면 소득은 오히려 뒷걸음쳤다.</p><small>자료: 국가데이터처 등, 같은 조사 26쪽. 물가는 2025년 연간 소비자물가 상승률</small></section>
+
+<section><h2>물가 위로 올라선 곳은 상위 20%뿐</h2><p>가구를 소득순으로 다섯 구간으로 나눴다. 발판의 높이는 소득 증가율, 수면은 물가 상승률이다.</p><small>자료: 국가데이터처 등, 같은 조사 28쪽. 1분위가 하위 20%, 5분위가 상위 20%</small></section>
+
+<section class="data"><div><h2>가운데 60%의 1년</h2><p>2~4분위의 평균소득은 62만원 늘었다. 증가율은 세 구간 모두 하위 20%보다 낮았다.</p><small>자료: 국가데이터처 등, 같은 조사 28쪽. 2~4분위 합산과 물가 반영은 기자 계산</small></div>
+<div class="big"><div>2024년<strong>6079만원</strong></div><div>2025년<strong>6141만원</strong></div><div>소득 증가율<strong>+1.0%</strong></div><div>물가를 빼면<strong class="cost">−1.1%</strong></div></div></section>
+
+<section class="data"><div><h2>벌이가 모두 늘어난 곳은 한 곳</h2><p>1~4분위는 근로소득과 사업소득이 함께 줄었다. 두 소득이 모두 늘어난 구간은 상위 20%뿐이었다.</p><small>자료: 국가데이터처 등, 같은 조사 29쪽. 가구당 금액의 전년 대비 증감률</small></div>
+<div><div class="tabs" data-for="earn"><button aria-pressed="true">근로소득</button><button aria-pressed="false">사업소득</button></div><div id="earn"></div></div></section>
+
+<section class="data"><div><h2><span style="white-space:nowrap">‘월급이 깎였다’는</span> 뜻은 아니다</h2><p>2~4분위는 가구원 수도 2.1~3.5% 줄었다. 이를 반영해 다시 계산하면 근로소득은 늘어난 것으로 나온다. 다만 세 구간 모두 <span class="cost">물가 상승률 2.1%</span>에 미치지 못한다.</p><small>자료: 국가데이터처 등, 같은 조사 29쪽과 통계표1. 평균 가구원 수의 제곱근으로 나눈 기자 계산 근사치</small></div>
+<div><div class="tabs">가구원 수를 반영한 근로소득 증가율</div><div id="adj"></div><small class="cost">점선: 물가 2.1%</small></div></section>
+
+<section class="data"><div><h2>빈자리를 채운 돈</h2><p>가구당 벌이는 줄었는데 가구소득은 늘었다. 공적연금과 정부 지원금 등 <span class="top">공적이전소득</span>의 증가액이 세 구간 모두 전체 소득 증가액보다 컸다.</p><small>자료: 국가데이터처 등, 같은 조사 28·29쪽. 공적이전소득 증가액은 증가율로 환산한 기자 계산</small></div>
+<div><div class="tabs">1년 새 늘어난 금액 (공적이전은 근사치)</div><div id="fill"></div></div></section>
+
+<section class="data"><div><h2>늘어난 159만원 가운데 105만원</h2><p>전체 가구로 넓혀도 비슷하다. 평균 공적이전소득은 765만원으로 16.0% 늘었다. 이 증가액은 가구소득 증가액의 66%에 해당한다.</p><p>재정경제부는 민생회복 소비쿠폰 지급과 사회안전망 확충 등이 영향을 줬다고 설명했다.</p><small>자료: 국가데이터처 등, 같은 조사 26쪽, 재정경제부 보도참고자료(2026.12.3). 비율은 기자 계산</small></div>
+<div><div class="tabs">가구 평균소득 증가액 159만원</div><div class="stack"><span style="width:66%;background:var(--top);color:#0d2b2b">공적이전소득 105만원</span><span style="width:34%;background:#ffffff2e">나머지 54만원</span></div></div></section>
+
+<section class="data"><div><h2>수출은 신기록, 근로소득은 0.7%</h2><p>지난해 수출은 7097억달러로 사상 처음 7000억달러를 넘었다. 같은 해 가구 평균 근로소득 증가율은 2019년(0.3%) 이후 가장 낮았다.</p><small>자료: 산업통상부 2025년 수출입 동향, 국가데이터처 등 같은 조사 71쪽. 수출은 달러, 소득은 원화 기준이며 둘 사이의 인과관계는 이 조사로 확인되지 않는다</small></div>
+<div><div class="tabs">2025년 전년 대비 증가율</div><div id="exp"></div></div></section>
+
+<section class="data"><div><h2>시장이 벌린 격차, 2011년 이후 최대</h2><p>세금과 지원금을 반영하기 전, 상위 20%의 소득은 하위 20%의 <b>12.48배</b>였다. 재분배를 거치면 5.80배로 줄지만 전년보다는 소폭 높다.</p><small>자료: 국가데이터처 등, 같은 조사 72쪽. 가구원 수를 반영한 소득 5분위배율</small></div>
+<div><div class="tabs" data-for="gap"><button aria-pressed="true">시장소득 추이</button><button aria-pressed="false">재분배 전후</button></div><div id="gap0"><svg id="ln" role="img" aria-label="시장소득 5분위배율 추이. 2011년 11.21배, 2023년 10.70배, 2024년 11.19배, 2025년 12.48배"></svg></div><div id="gap1" hidden></div></div></section>
+
+<section><h2>수출 신기록의 온기는 가운데 자리까지 닿고 있을까</h2><p>한 해 33만원. 정중앙 가구가 남긴 기록이다.</p><small>화면 연출과 그래프는 AI의 도움을 받아 제작했다. 배경의 집은 상징이며 실제 가구나 장소가 아니다</small></section>
+</main>
+<footer><button id="prev">이전</button><nav id="nav" aria-label="장 이동"></nav><button id="next">다음</button></footer>
+<script>{
+const $=q=>document.querySelector(q),secs=[...document.querySelectorAll('section')],N=secs.length;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0;
+// 막대: [이름, 값, 표시, 색]
+const row=(n,l,w,t,c,cut)=>`<div class="r"><span>${n}</span><div class="t${cut?' cut':''}" style="--cut:${cut||0}%"><i data-l="${l}" data-w="${w}" style="left:${l}%;width:0;background:var(--${c})"></i></div><em>${t}</em></div>`;
+const Q=['1분위','2분위','3분위','4분위','5분위'],fmt=v=>(v>0?'+':'−')+Math.abs(v).toFixed(1)+'%';
+const EARN=[[-5.4,-.2,-.8,-.8,2.3],[-9.4,-11.1,-3,-.3,8.6]];
+const earn=k=>{$('#earn').innerHTML=EARN[k].map((v,i)=>row(Q[i],(v<0?12+v:12)/21*100,Math.abs(v)/21*100,fmt(v),v<0?'cost':'top')).join('');grow()};
+$('#adj').innerHTML=[1.5,1,.2].map((v,i)=>row(Q[i+1],0,v/2.5*100,fmt(v),'mid',84)).join('');
+$('#fill').innerHTML=[[23,84],[55,115],[107,140]].map(([a,b],i)=>row(Q[i+1]+' 소득',0,a/1.4,a+'만원','mid')+row('공적이전',0,b/1.4,b+'만원','top')).join('');
+$('#exp').innerHTML=[['반도체 수출',22.2,'top'],['전체 수출',3.8,'top'],['평균소득',2.1,'mid'],['근로소득',.7,'mid']].map(([n,v,c])=>row(n,0,v/22.2*100,fmt(v),c)).join('');
+$('#gap1').innerHTML=[['시장 2024',11.19,'mid'],['시장 2025',12.48,'mid'],['처분 2024',5.78,'top'],['처분 2025',5.8,'top']].map(([n,v,c])=>row(n,0,v/12.48*100,v.toFixed(2)+'배',c)).join('')+'<small>시장: 시장소득. 처분: 세금과 공적이전을 반영한 처분가능소득</small>';
+function grow(){document.querySelectorAll('.t i').forEach(e=>{e.style.width='0'});requestAnimationFrame(()=>requestAnimationFrame(()=>secs[cur].querySelectorAll('.t i').forEach(e=>e.style.width=e.dataset.w+'%')))}
+document.querySelectorAll('[data-for]').forEach(t=>[...t.children].forEach((b,k)=>b.onclick=()=>{[...t.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(t.dataset.for==='earn')earn(k);else{$('#gap0').hidden=!!k;$('#gap1').hidden=!k;grow();line()}}));
+const G=[11.21,10.65,10.29,10.32,10.41,10.88,11.27,11.15,11.56,11.37,11.52,10.99,10.7,11.19,12.48];
+function line(){const s=$('#ln'),w=s.clientWidth,h=s.clientHeight;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const x=i=>24+i*(w-64)/14,y=v=>h-34-(v-10)/2.7*(h-74);
+ s.innerHTML=`<path d="M0 ${h-26}H${w}" stroke="#ffffff59"/><polyline fill="none" stroke="var(--mid)" stroke-width="3" stroke-linejoin="round" points="${G.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+[0,12,13,14].map(i=>`<circle cx="${x(i)}" cy="${y(G[i])}" r="${i===14?7:4}" fill="var(--${i===14?'cost':'mid'})"/>`).join('')+[[0,-12],[12,24],[14,-14]].map(([i,d])=>`<text x="${x(i)}" y="${y(G[i])+d}" text-anchor="${i?i===14?'end':'middle':'start'}" ${i===14?'style="font-size:22px"':''}>${G[i].toFixed(2)}배</text><text x="${x(i)}" y="${h-6}" text-anchor="${i?'middle':'start'}">${2011+i}</text>`).join('')+`<text x="0" y="14" style="fill:var(--dim)">세로축은 10배부터</text>`}
+
+// 풍경: 발판 높이=소득 증가율(%), 수면=물가 상승률(%)
+const cv=$('#cv'),c=cv.getContext('2d'),R=[1.4,.6,1,1.2,3.4],F=[.25,.25,.25,.25,.25];
+const M=[0,1,1,1,0],ALL=[1,1,1,1,1],O=[0,0,0,0,0];
+const S=[{h:.52,l:R,w:2.1,on:ALL},{h:.42,l:F,w:0,on:O,mid:1,tag:1},{h:.5,l:F,w:2.1,on:O,mid:1,solo:1},{h:.52,l:R,w:2.1,on:ALL,lab:1},
+ {l:R,w:2.1,on:M},{l:R,w:2.1,on:[0,0,0,0,1]},{l:R,w:2.1,on:M},{l:R,w:2.1,on:M},{l:R,w:2.1,on:ALL},{l:R,w:2.1,on:O},{l:R,w:2.1,on:[1,0,0,0,1]},{h:.5,l:F,w:0,on:O,mid:1}];
+let W=0,H=0,st=null,raf=0;
+const goal=()=>{const s=S[cur];return{h:s.h||(H<=640?.09:W<=760?.13:.2),w:s.w,l0:s.l[0],l1:s.l[1],l2:s.l[2],l3:s.l[3],l4:s.l[4],o0:s.on[0],o1:s.on[1],o2:s.on[2],o3:s.on[3],o4:s.on[4],mid:s.mid||0,solo:s.solo||0}};
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.fill()};
+const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+const text=(t,x,y,s,f,a='center')=>{c.font=`600 ${s}px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif`;c.textAlign=a;c.fillStyle=f;c.fillText(t,x,y)};
+function house(x,y,w,u,lit,i){
+ const h=u*(.27+(i*7%5)*.025),r=u*.17,flat=i%4===2,bw=w*.74,l=x-bw/2;
+ const pair=(a,b)=>{c.globalAlpha*=1;rect(l,y-h,bw,h,a);rect(l+bw*.72,y-h,bw*.28,h,b)};
+ const base=c.globalAlpha;pair('#6d3350','#8f4657');
+ if(lit>.02){c.globalAlpha=base*lit;pair('#fff0dc','#ffd0a1');c.globalAlpha=base}
+ const roof=lit>.5?'#d8543f':'#43203f';
+ if(flat)rect(l-2,y-h-r*.35,bw+4,r*.35,roof);else poly([[l-w*.07,y-h],[x,y-h-r],[l+bw+w*.07,y-h]],roof);
+ const ww=bw*.2,wh=h*.3,win=lit>.5?'#f7a13e':'#2d1636';
+ rect(l+bw*.14,y-h*.78,ww,wh,win);rect(l+bw*.44,y-h*.78,ww,wh,win);rect(l+bw*.3,y-h*.36,ww,h*.36,lit>.5?'#7c3140':'#2d1636')}
+function draw(t){
+ const s=S[cur],y0=H-(s.lab?92:74),sh=H*st.h,u=Math.min(sh*.86/4.1,W*.2),top=y0-sh;
+ let g=c.createLinearGradient(0,0,0,y0);const k=Math.max(.2,top/y0);
+ g.addColorStop(0,'#1c1130');g.addColorStop(k*.72,'#2f1742');g.addColorStop(Math.min(.97,k+.02),'#6e2a55');g.addColorStop(1,'#f0805a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.globalAlpha=.9;c.fillStyle='#ffc78f';c.beginPath();c.arc(W*.7,y0-sh*.38,Math.min(sh*.17,70),0,7);c.fill();c.globalAlpha=1;
+ for(let j=0;j<2;j++){const n=j?17:26,bw=W/n;for(let i=0;i<n;i++){const hh=sh*((j?.12:.24)+((i*37+j*11)%13)/13*(j?.2:.24));rect(i*bw,y0-hh,bw*(j?.86:.94),hh,j?'#a14558':'#c55f5b')}}
+ const n=W<=760?3:5,tot=n*5,gx=Math.max(W*.05,16),cw=(W-gx*2)/5,hw=Math.min(cw*.92/n,u*.62);
+ for(let q=0;q<5;q++){const x=gx+cw*q,lv=st['l'+q]*u;c.globalAlpha=1-st.solo;
+  rect(x+cw*.02,y0-lv,cw*.96,lv,'#3c1a40');rect(x+cw*.02,y0-lv,cw*.96,3,'#e98a6c');
+  for(let i=0;i<n;i++){const id=q*n+i,m=id===(tot-1)/2;if(m&&st.solo>.02)continue;house(x+cw/2+(i-(n-1)/2)*hw,y0-lv,hw,u,Math.max(st['o'+q],m?st.mid:0),id)}
+  c.globalAlpha=1}
+ if(st.solo>.02){c.globalAlpha=st.solo;const w=Math.min(cw,u*1.5),lv=.6*u;rect(W/2-w/2,y0-lv,w,lv,'#3c1a40');rect(W/2-w/2,y0-lv,w,3,'#e98a6c');house(W/2,y0-lv,u*.8,u*1.5,1,1);c.globalAlpha=1}
+ if(st.w>.03){const yw=y0-st.w*u;c.beginPath();c.moveTo(0,y0);for(let x=0;x<=W+12;x+=12)c.lineTo(x,yw+Math.sin(x/46+t/900)*2.2);c.lineTo(W+12,y0);g=c.createLinearGradient(0,yw,0,y0);g.addColorStop(0,'#2b8f97b8');g.addColorStop(1,'#123f5cd9');c.fillStyle=g;c.fill();
+  c.beginPath();for(let x=0;x<=W+12;x+=12){const y=yw+Math.sin(x/46+t/900)*2.2;x?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle='#d4fff6';c.lineWidth=2;c.stroke()}
+ rect(0,y0,W,H-y0,'#1c1130');
+ const fs=Math.max(15,Math.min(24,W*.022));
+ if(s.lab){R.forEach((v,q)=>{const x=gx+cw*(q+.5);text(v.toFixed(1)+'%',x,y0-v*u+fs*1.35,fs*1.1,q===4?'#bffff2':'#fff4ea');text(Q[q],x,y0+20,15,'#fff4ea')})}
+ if(s.lab||s.solo)text('물가 2.1%',gx,y0-2.1*u-10,fs,'#fff4ea','left');
+ if(s.solo)text('소득 0.6%',W/2+Math.min(cw,u*1.5)/2+12,y0-.6*u+6,fs,'#ffd9a8','left');
+ if(s.tag){const y=y0-u*.95;text('5833만원',W/2,y-10,fs*1.4,'#fff4ea');c.strokeStyle='#fff4ea';c.lineWidth=2;c.beginPath();c.moveTo(W/2,y);c.lineTo(W/2,y+u*.16);c.stroke()}
+}
+function tick(t){const g=goal();let mv=0;for(const k in g){const d=g[k]-st[k];st[k]=still||Math.abs(d)<.002?g[k]:st[k]+d*.09}draw(still?0:t);if(!still&&!document.hidden)raf=requestAnimationFrame(tick);else raf=0}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+function size(){W=innerWidth;H=innerHeight;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);st=st||goal();line();kick()}
+function show(i){cur=(i+N)%N;secs.forEach((s,k)=>s.classList.toggle('on',k===cur));secs[cur].scrollTop=0;$('#count').textContent=cur+1+' / '+N;$('#prev').disabled=!cur;$('#next').textContent=cur===N-1?'처음으로':'다음';[...$('#nav').children].forEach((b,k)=>b.setAttribute('aria-current',k===cur));grow();line();kick()}
+secs.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML='<i></i>';b.setAttribute('aria-label',k+1+'장');b.onclick=()=>show(k);$('#nav').append(b)});
+const step=d=>{const e=secs[cur];if(d>0&&e.scrollTop+e.clientHeight<e.scrollHeight-3||d<0&&e.scrollTop>2){e.scrollBy(0,d*e.clientHeight*.7);return}const n=cur+d;if(n>=0&&n<N)show(n)};
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();step(d)}});
+let lock=0,p0=null;
+addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const n=performance.now();if(n<lock||Math.abs(e.deltaY)<6)return;lock=n+700;step(Math.sign(e.deltaY))},{passive:false});
+addEventListener('touchstart',e=>{p0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+addEventListener('touchend',e=>{if(!p0)return;const a=p0[0]-e.changedTouches[0].clientX,b=p0[1]-e.changedTouches[0].clientY,d=Math.abs(a)>Math.abs(b)?a:b;p0=null;if(Math.abs(d)>40)step(Math.sign(d))});
+document.addEventListener('visibilitychange',kick);addEventListener('resize',size);
+earn(0);size();show(0);
+}</script></body></html>
